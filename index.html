@@ -20,13 +20,7 @@
   --sub:#6b7480;
   --accent:#2f6fd6;
   --chip:#eef3fb;
-
-  /* Test Center - Butter Cream */
-  --test-bg:#F5EBCB;
-  --test-line:#E5D6AC;
-  --test-icon:#EADBA8;
-  --test-text:#69552E;
-  --test-sub:#756238;
+  --test-title:#E05241;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -38,13 +32,7 @@
     --sub:#95a2b0;
     --accent:#5b8fe6;
     --chip:#1d2a3d;
-
-    /* Dark Mode - Warm Butter */
-    --test-bg:#393327;
-    --test-line:#554A34;
-    --test-icon:#50452D;
-    --test-text:#F5EBCB;
-    --test-sub:#D5C6A0;
+    --test-title:#FF7868;
   }
 }
 
@@ -207,26 +195,26 @@ a.app:focus-visible {
   border-radius:5px;
 }
 
-/* 하단 Test Center - Butter Cream */
+/* 하단 Test Center */
 
 a.test-card {
   display:flex;
   align-items:center;
   gap:14px;
-  background:var(--test-bg);
-  border-color:var(--test-line);
+  background:var(--card);
+  border-color:var(--line);
   padding:16px 18px;
 }
 
 a.test-card:hover {
-  border-color:var(--test-text);
+  border-color:var(--test-title);
 }
 
 .test-card .icon {
   width:42px;
   height:42px;
   font-size:24px;
-  background:var(--test-icon);
+  background:var(--chip);
 }
 
 .test-info {
@@ -234,21 +222,23 @@ a.test-card:hover {
   min-width:0;
 }
 
+/* Test Center 제목만 코랄 레드 */
+
 .test-card .name {
   font-size:22px;
   font-weight:600;
   letter-spacing:0.015em;
   line-height:1.4;
-  color:var(--test-text);
+  color:var(--test-title);
 }
 
 .test-card .role {
-  color:var(--test-sub);
+  color:var(--sub);
 }
 
 .test-status {
   font-size:15px;
-  color:var(--test-text);
+  color:var(--text);
   text-align:right;
   max-width:42%;
   min-width:0;
@@ -256,26 +246,21 @@ a.test-card:hover {
 }
 
 .test-status.quiet {
-  color:var(--test-sub);
+  color:var(--sub);
 }
 
 .test-status .bar {
   min-width:110px;
-  background:var(--test-icon);
-}
-
-.test-status .bar i {
-  background:var(--test-text);
 }
 
 .test-card .arrow {
   margin-left:4px;
-  color:var(--test-text);
+  color:var(--sub);
 }
 
 .test-meta {
   font-size:13px;
-  color:var(--test-sub);
+  color:var(--sub);
 }
 
 .test-score {
@@ -414,7 +399,7 @@ a.test-card:hover {
     grid-row:2;
     max-width:none;
     text-align:left;
-    border-top:1px solid var(--test-line);
+    border-top:1px solid var(--line);
     padding-top:10px;
     font-size:14px;
   }
