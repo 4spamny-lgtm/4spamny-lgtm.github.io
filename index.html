@@ -20,10 +20,13 @@
   --sub:#6b7480;
   --accent:#2f6fd6;
   --chip:#eef3fb;
-  --test-bg:#e9eff8;
-  --test-line:#d4dfed;
-  --test-icon:#dce6f5;
-  --test-text:#283e5e;
+
+  /* Test Center - Butter Cream */
+  --test-bg:#F5EBCB;
+  --test-line:#E5D6AC;
+  --test-icon:#EADBA8;
+  --test-text:#69552E;
+  --test-sub:#756238;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -35,10 +38,13 @@
     --sub:#95a2b0;
     --accent:#5b8fe6;
     --chip:#1d2a3d;
-    --test-bg:#1b293d;
-    --test-line:#304765;
-    --test-icon:#263b58;
-    --test-text:#dce8fa;
+
+    /* Dark Mode - Warm Butter */
+    --test-bg:#393327;
+    --test-line:#554A34;
+    --test-icon:#50452D;
+    --test-text:#F5EBCB;
+    --test-sub:#D5C6A0;
   }
 }
 
@@ -145,8 +151,6 @@ a.app:focus-visible {
   min-width:0;
 }
 
-/* 앱 이름: 글자 크기·굵기·자간 조정 */
-
 .name {
   font-weight:600;
   font-size:22px;
@@ -203,7 +207,7 @@ a.app:focus-visible {
   border-radius:5px;
 }
 
-/* 하단 시험센터 */
+/* 하단 Test Center - Butter Cream */
 
 a.test-card {
   display:flex;
@@ -212,6 +216,10 @@ a.test-card {
   background:var(--test-bg);
   border-color:var(--test-line);
   padding:16px 18px;
+}
+
+a.test-card:hover {
+  border-color:var(--test-text);
 }
 
 .test-card .icon {
@@ -234,6 +242,10 @@ a.test-card {
   color:var(--test-text);
 }
 
+.test-card .role {
+  color:var(--test-sub);
+}
+
 .test-status {
   font-size:15px;
   color:var(--test-text);
@@ -244,16 +256,32 @@ a.test-card {
 }
 
 .test-status.quiet {
-  color:var(--sub);
+  color:var(--test-sub);
 }
 
 .test-status .bar {
   min-width:110px;
+  background:var(--test-icon);
+}
+
+.test-status .bar i {
+  background:var(--test-text);
 }
 
 .test-card .arrow {
   margin-left:4px;
   color:var(--test-text);
+}
+
+.test-meta {
+  font-size:13px;
+  color:var(--test-sub);
+}
+
+.test-score {
+  font-size:24px;
+  font-weight:600;
+  line-height:1.3;
 }
 
 /* 태블릿 */
@@ -657,18 +685,11 @@ function testStatus() {
       href:APPS.test,
 
       html:`
-        <div style="
-          font-size:13px;
-          color:var(--sub)
-        ">
+        <div class="test-meta">
           최근 시험 · ${last.items.length}문항
         </div>
 
-        <div style="
-          font-size:24px;
-          font-weight:700;
-          line-height:1.3
-        ">
+        <div class="test-score">
           ${score===null?'채점 대기':score+'점'}
 
           ${pending&&score!==null
@@ -681,7 +702,7 @@ function testStatus() {
         </div>
 
         ${pending
-          ?`<div style="font-size:13px">
+          ?`<div class="test-meta">
               ${pending}문항 채점 대기
             </div>`
           :''
