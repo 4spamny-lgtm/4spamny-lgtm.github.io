@@ -1,755 +1,131 @@
 
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="영어">
-<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111418" media="(prefers-color-scheme: dark)">
-<title>영어</title>
-
-<style>
-:root {
-  --bg:#f6f7f9;
-  --card:#fff;
-  --line:#e3e6eb;
-  --text:#1f2630;
-  --sub:#6b7480;
-  --accent:#2f6fd6;
-  --chip:#eef3fb;
-  --test-bg:#e9eff8;
-  --test-line:#d4dfed;
-  --test-icon:#dce6f5;
-  --test-text:#283e5e;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#111418;
-    --card:#1a1f26;
-    --line:#2f3844;
-    --text:#e9edf2;
-    --sub:#95a2b0;
-    --accent:#5b8fe6;
-    --chip:#1d2a3d;
-    --test-bg:#1b293d;
-    --test-line:#304765;
-    --test-icon:#263b58;
-    --test-text:#dce8fa;
-  }
-}
-
-* {
-  box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
-}
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,
-    "Segoe UI","Apple SD Gothic Neo",
-    "Noto Sans KR",sans-serif;
-  line-height:1.5;
-}
-
-main {
-  max-width:1040px;
-  margin:0 auto;
-  padding:
-    calc(36px + env(safe-area-inset-top))
-    24px
-    calc(28px + env(safe-area-inset-bottom));
-}
+/* 글자 크기 및 카드 공간 활용 개선 */
 
 h1 {
-  font-size:28px;
-  margin:0 0 4px;
-  letter-spacing:-.035em;
+  font-size:32px;
 }
 
 .lead {
-  color:var(--sub);
-  font-size:14px;
-  margin:0 0 26px;
+  font-size:16px;
+  margin-bottom:22px;
 }
 
-/* 상단 학습 앱 3열 */
-
 .learning-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-  margin-bottom:14px;
+  gap:12px;
+  margin-bottom:12px;
 }
 
 a.app {
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  text-decoration:none;
-  color:inherit;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:20px;
-  transition:
-    transform .15s,
-    border-color .15s,
-    box-shadow .15s;
+  padding:16px;
+  border-radius:14px;
 }
 
-a.app:hover {
-  border-color:var(--accent);
-  transform:translateY(-2px);
-}
-
-a.app:active {
-  transform:scale(.98);
-}
-
-a.app:focus-visible {
-  outline:3px solid var(--accent);
-  outline-offset:3px;
+.learning-grid .app {
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr) 18px;
+  gap:10px 12px;
+  align-items:center;
 }
 
 .icon-row {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:14px;
+  display:contents;
 }
 
-.icon {
-  font-size:23px;
-  width:46px;
-  height:46px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:var(--chip);
-  border-radius:12px;
-  flex:none;
-}
-
-.name {
-  font-weight:700;
-  font-size:20px;
-  letter-spacing:-.025em;
-}
-
-.role {
-  color:var(--sub);
-  font-size:13px;
-  margin-top:3px;
-}
-
-.arrow {
-  color:var(--sub);
+.learning-grid .icon {
+  grid-column:1;
+  grid-row:1;
+  width:40px;
+  height:40px;
   font-size:24px;
-  font-weight:400;
+}
+
+.learning-grid .arrow {
+  grid-column:3;
+  grid-row:1;
 }
 
 .app-info {
-  margin-bottom:16px;
+  grid-column:2;
+  grid-row:1;
+  margin:0;
+}
+
+.name {
+  font-size:24px;
+  font-weight:700;
+}
+
+.role {
+  font-size:16px;
+  margin-top:3px;
 }
 
 .status {
-  margin-top:auto;
-  border-top:1px solid var(--line);
+  grid-column:1 / -1;
+  margin-top:4px;
   padding-top:12px;
-  font-size:13px;
-  color:var(--sub);
-  overflow-wrap:anywhere;
-  min-height:48px;
-}
-
-.status.quiet {
-  color:var(--sub);
+  font-size:15px;
+  min-height:0;
+  align-self:start;
 }
 
 .bar {
-  height:4px;
-  background:var(--line);
-  border-radius:4px;
-  margin-top:9px;
-  overflow:hidden;
+  height:5px;
+  margin-top:7px;
 }
-
-.bar i {
-  display:block;
-  height:100%;
-  background:var(--accent);
-  border-radius:4px;
-}
-
-/* 하단 Test Center */
 
 a.test-card {
-  display:flex;
-  flex-direction:row;
-  align-items:center;
-  gap:16px;
-  background:var(--test-bg);
-  border-color:var(--test-line);
-  padding:22px;
+  padding:16px 18px;
+  gap:14px;
 }
 
 .test-card .icon {
-  width:48px;
-  height:48px;
-  font-size:25px;
-  background:var(--test-icon);
-}
-
-.test-info {
-  flex:1;
-  min-width:0;
+  width:42px;
+  height:42px;
 }
 
 .test-card .name {
-  font-size:22px;
-  color:var(--test-text);
+  font-size:24px;
 }
 
 .test-status {
-  font-size:14px;
-  color:var(--test-text);
-  text-align:right;
-  max-width:42%;
-  min-width:0;
+  font-size:15px;
 }
 
-.test-status.quiet {
-  color:var(--sub);
-}
-
-.test-status .bar {
-  min-width:110px;
-}
-
-.test-card .arrow {
-  margin-left:4px;
-  color:var(--test-text);
-}
-
-/* 태블릿 세로 화면 */
-
-@media(max-width:800px) {
-  main {
-    padding-left:18px;
-    padding-right:18px;
-  }
-
-  .learning-grid {
-    gap:10px;
-  }
-
-  a.app {
-    padding:16px;
-  }
-
+/* 태블릿 */
+@media(max-width:850px) {
   .name {
-    font-size:18px;
+    font-size:22px;
   }
 
   .role {
-    font-size:12px;
+    font-size:14px;
   }
 }
 
 /* 스마트폰 */
-
 @media(max-width:580px) {
-  main {
-    padding:
-      calc(24px + env(safe-area-inset-top))
-      16px
-      calc(24px + env(safe-area-inset-bottom));
-  }
-
   h1 {
-    font-size:24px;
+    font-size:28px;
   }
 
-  .lead {
-    margin-bottom:20px;
+  .name {
+    font-size:22px;
   }
 
-  .learning-grid {
-    grid-template-columns:1fr;
-    gap:10px;
-    margin-bottom:10px;
-  }
-
-  a.app {
-    padding:16px;
-  }
-
-  .learning-grid .app {
-    display:grid;
-    grid-template-columns:40px minmax(0,1fr) 18px;
-    gap:0 12px;
-    align-items:center;
-  }
-
-  .icon-row {
-    display:contents;
-  }
-
-  .learning-grid .icon {
-    width:40px;
-    height:40px;
-    grid-column:1;
-    grid-row:1;
-  }
-
-  .learning-grid .arrow {
-    grid-column:3;
-    grid-row:1;
-  }
-
-  .app-info {
-    grid-column:2;
-    grid-row:1;
-    margin:0;
+  .role {
+    font-size:15px;
   }
 
   .status {
-    grid-column:1 / -1;
-    margin-top:12px;
-    min-height:0;
-    padding-top:10px;
-  }
-
-  a.test-card {
-    display:grid;
-    grid-template-columns:40px minmax(0,1fr) 18px;
-    gap:0 12px;
-    padding:16px;
-  }
-
-  .test-card .icon {
-    width:40px;
-    height:40px;
-    grid-column:1;
-    grid-row:1;
-  }
-
-  .test-info {
-    grid-column:2;
-    grid-row:1;
+    font-size:14px;
   }
 
   .test-card .name {
-    font-size:19px;
+    font-size:22px;
   }
 
-  .test-card .arrow {
-    grid-column:3;
-    grid-row:1;
-    margin:0;
-  }
-
-  .test-status {
-    grid-column:1 / -1;
-    max-width:none;
-    text-align:left;
-    border-top:1px solid var(--test-line);
-    margin-top:12px;
-    padding-top:10px;
-    font-size:13px;
+  a.app {
+    padding:14px;
   }
 }
-</style>
-</head>
-
-<body>
-
-<main>
-  <h1>오늘은 뭐 할까?</h1>
-  <p class="lead">하고 싶은 걸, 하고 싶은 만큼.</p>
-
-  <div class="learning-grid" id="learning"></div>
-  <div id="test"></div>
-</main>
-
-<script>
-
-/* ========================================
-   앱 주소
-======================================== */
-
-const APPS = {
-  shadow:   '/shadowing/',
-  gongbang: '/sentences/',
-  yourtake: '/yourtake/',
-  test:     '/test_center/'
-};
-
-/* ========================================
-   공통 함수
-======================================== */
-
-const get = k => {
-  try {
-    const v = localStorage.getItem(k);
-    return v == null ? null : JSON.parse(v);
-  } catch (e) {
-    return null;
-  }
-};
-
-const esc = s => String(s ?? '').replace(
-  /[&<>"']/g,
-  c => ({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c])
-);
-
-const cut = (s, n) => {
-  s = String(s || '').replace(/\s+/g, ' ').trim();
-  return s.length > n ? s.slice(0,n) + '…' : s;
-};
-
-const bar = (a, b) => b
-  ? `<div class="bar">
-       <i style="width:${Math.max(
-         0,Math.min(100,Math.round(a/b*100))
-       )}%"></i>
-     </div>`
-  : '';
-
-function safe(fn, href) {
-  try {
-    return fn();
-  } catch (e) {
-    return { href, html:'' };
-  }
-}
-
-/* ========================================
-   쉐도잉
-======================================== */
-
-function shadowStatus() {
-  const last = get('shadow:last');
-
-  if (!last || !last.id) {
-    return { href:APPS.shadow, html:'' };
-  }
-
-  const pos = Number(
-    get('shadow:pos:' + last.id)
-  ) || 0;
-
-  const total = last.total || 0;
-
-  return {
-    href:APPS.shadow +
-      '#v=' + encodeURIComponent(last.id),
-
-    html:`
-      이어서: ${esc(cut(last.title,40))}
-      <div>
-        ${pos+1}${total?' / '+total:''}번째 문장
-      </div>
-      ${bar(pos+1,total)}
-    `
-  };
-}
-
-/* ========================================
-   문장 공방
-======================================== */
-
-const GB_MODE = {
-  write:'타이핑',
-  click:'클릭',
-  flash:'플래시카드',
-  free:'자유작문'
-};
-
-function gongbangStatus() {
-  const list = [];
-  const data = get('sw_progress_v2_datalist');
-
-  if (Array.isArray(data)) {
-    data.forEach(p =>
-      list.push({...p,src:'data'})
-    );
-  }
-
-  ['fav','phrase'].forEach(s => {
-    const p = get('sw_progress_v2_'+s);
-    if (p) list.push({...p,src:s});
-  });
-
-  const p = list
-    .filter(x =>
-      x && typeof x.index === 'number' && x.total
-    )
-    .sort((a,b)=>(b.at||0)-(a.at||0))[0];
-
-  if (!p) {
-    return {href:APPS.gongbang,html:''};
-  }
-
-  const name =
-    p.src === 'fav' ? '즐겨찾기' :
-    p.src === 'phrase' ? '핵심표현' :
-    (p.label || 'CSV');
-
-  return {
-    href:APPS.gongbang,
-
-    html:`
-      이어서: ${esc(cut(name,36))}
-      ${GB_MODE[p.mode]?' · '+GB_MODE[p.mode]:''}
-      <div>${p.index} / ${p.total}</div>
-      ${bar(p.index,p.total)}
-    `
-  };
-}
-
-/* ========================================
-   Your Take
-======================================== */
-
-function yourTakeStatus() {
-  const id = get('yourtake.v1.quickTopic');
-  const drafts = get('yourtake.v1.drafts') || {};
-  const d = id && drafts[id];
-
-  if (d && d.answer && d.answer.trim()) {
-    return {
-      href:APPS.yourtake,
-
-      html:`
-        쓰다 만 글:
-        <div>“${esc(cut(d.answer,60))}”</div>
-      `
-    };
-  }
-
-  return {href:APPS.yourtake,html:''};
-}
-
-/* ========================================
-   Test Center
-======================================== */
-
-function testStatus() {
-  const cur = get('exam.v1.current');
-
-  // 진행 중인 시험
-
-  if (cur && Array.isArray(cur.items)
-      && cur.items.length) {
-
-    const total = cur.items.length;
-
-    const done = cur.items.filter(
-      i => String(i.ans ?? '').trim()
-    ).length;
-
-    return {
-      href:APPS.test,
-
-      html:`
-        이어서 시험 보기
-        <div>${done} / ${total}문항</div>
-        ${bar(done,total)}
-      `
-    };
-  }
-
-  // 최근 시험 성적
-
-  const history = get('exam.v1.history') || [];
-
-  const last = Array.isArray(history)
-    ? history[0]
-    : null;
-
-  if (last && Array.isArray(last.items)) {
-
-    const graded = last.items.filter(
-      i => typeof i.score === 'number'
-        && Number.isFinite(i.score)
-    );
-
-    const pending = last.items.length-graded.length;
-
-    const score = graded.length
-      ? Math.round(
-          graded.reduce((sum,i)=>sum+i.score,0)
-          / graded.length * 100
-        )
-      : null;
-
-    return {
-      href:APPS.test,
-
-      html:`
-        <div style="font-size:12px;color:var(--sub)">
-          최근 시험 · ${last.items.length}문항
-        </div>
-
-        <div style="font-size:22px;font-weight:700">
-          ${score===null?'채점 대기':score+'점'}
-          ${pending&&score!==null
-            ?'<span style="font-size:12px;font-weight:400"> (잠정)</span>'
-            :''
-          }
-        </div>
-
-        ${pending
-          ?`<div style="font-size:12px">
-              ${pending}문항 채점 대기
-            </div>`
-          :''
-        }
-      `
-    };
-  }
-
-  return {href:APPS.test,html:''};
-}
-
-/* ========================================
-   학습 앱 카드
-======================================== */
-
-function renderLearning() {
-
-  const cards = [
-    [
-      '🎧',
-      '쉐도잉',
-      '듣고 따라 하기',
-      safe(shadowStatus,APPS.shadow),
-      '영상 골라서 시작하기'
-    ],
-    [
-      '🛠️',
-      '문장 공방',
-      '문장 다시 만들어 보기',
-      safe(gongbangStatus,APPS.gongbang),
-      'CSV 불러와서 시작하기'
-    ],
-    [
-      '✍️',
-      'Your Take',
-      '내 말로 한 줄 쓰기',
-      safe(yourTakeStatus,APPS.yourtake),
-      '열면 바로 한 줄 쓸 수 있어요'
-    ]
-  ];
-
-  document.getElementById('learning').innerHTML =
-    cards.map(([icon,name,role,st,idle])=>`
-
-      <a class="app" href="${esc(st.href)}">
-
-        <div class="icon-row">
-
-          <span class="icon" aria-hidden="true">
-            ${icon}
-          </span>
-
-          <span class="arrow" aria-hidden="true">
-            ›
-          </span>
-
-        </div>
-
-        <div class="app-info">
-          <div class="name">${name}</div>
-          <div class="role">${role}</div>
-        </div>
-
-        ${st.html
-          ? `<div class="status">${st.html}</div>`
-          : `<div class="status quiet">${idle}</div>`
-        }
-
-      </a>
-
-    `).join('');
-}
-
-/* ========================================
-   시험센터 카드
-======================================== */
-
-function renderTest() {
-
-  const st = safe(testStatus,APPS.test);
-
-  document.getElementById('test').innerHTML = `
-
-    <a class="app test-card" href="${esc(st.href)}">
-
-      <span class="icon" aria-hidden="true">
-        📝
-      </span>
-
-      <div class="test-info">
-
-        <div class="name">
-          Test Center
-        </div>
-
-        <div class="role">
-          배운 영어, 내 것이 되었는지 확인하기
-        </div>
-
-      </div>
-
-      ${st.html
-        ? `<div class="test-status">${st.html}</div>`
-        : `<div class="test-status quiet">
-            학습한 문장으로 시험 보기
-          </div>`
-      }
-
-      <span class="arrow" aria-hidden="true">
-        ›
-      </span>
-
-    </a>
-
-  `;
-}
-
-/* ========================================
-   화면 표시 및 자동 갱신
-======================================== */
-
-function render() {
-  renderLearning();
-  renderTest();
-}
-
-render();
-
-window.addEventListener('pageshow',render);
-window.addEventListener('storage',render);
-
-document.addEventListener('visibilitychange',()=>{
-  if (!document.hidden) render();
-});
-
-</script>
-
-</body>
-</html>
